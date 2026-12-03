@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasmine Chua — Visual &amp; Graphic Designer</title>
+  <meta
+    name="description"
+    content="Portfolio of Jasmine Chua — Graphic and visual designer specializing in editorial posters, advocacy campaigns, and presentation decks built in Canva."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation (4 primary links) -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="Jasmine Chua Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Jasmine Chua</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-inner">
+        <p class="eyebrow">Open to collaborations &amp; creative projects</p>
+        <h1 class="hero-title">
+          Jasmine Chua<br />
+          <span class="accent-text">Graphic &amp; Visual Designer.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Clean posters, advocacy campaigns, and presentation decks crafted in Canva.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#work" class="btn btn-primary">View Selected Work</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery ("Work") -->
+    <section class="work section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Selected Archive</p>
+            <h2 class="section-title">Work</h2>
+          </div>
+          <a
+            href="https://drive.google.com/drive/folders/1xf425phXNU4KzPQFXc-LUSOkT8xERyot"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="drive-link"
+          >
+            Source: Google Drive Folder ↗
+          </a>
+        </div>
+
+        <!-- Interactive Category Filter Bar -->
+        <div class="filter-bar" role="tablist" aria-label="Filter portfolio projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="filter-count">9</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="editorial" role="tab" aria-selected="false">
+            Editorial &amp; Posters <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="social" role="tab" aria-selected="false">
+            Social Media &amp; Campaigns <span class="filter-count">4</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="presentations" role="tab" aria-selected="false">
+            Presentations &amp; Print <span class="filter-count">2</span>
+          </button>
+        </div>
+
+        <!-- 3-Column Clean Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <div class="about-media">
+          <div class="headshot-frame">
+            <img
+              src="assets/jasmine.jpg"
+              alt="Jasmine Chua"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="about-content">
+          <p class="section-kicker">About</p>
+          <h2 class="section-title">Clean visual storytelling backed by a CS foundation.</h2>
+          <p class="about-bio">
+            I’m Jasmine Nicole Chua, a first-year BS Computer Science student at Holy Angel University (San Simon, Pampanga) and a Senior High School Highest Honors graduate from Assumpta Technical High School. Alongside programming and problem-solving, I design editorial posters, advocacy campaigns, and structured presentation decks.
+          </p>
+
+          <div class="toolkit-group">
+            <h3 class="toolkit-heading">Design Tool</h3>
+            <div class="badge-list">
+              <span class="badge">Canva</span>
+            </div>
+          </div>
+
+          <div class="toolkit-group">
+            <h3 class="toolkit-heading">Skills</h3>
+            <div class="badge-list">
+              <span class="badge badge-outline">Design</span>
+              <span class="badge badge-outline">Beginner Programming</span>
+              <span class="badge badge-outline">Video Editing</span>
+              <span class="badge badge-outline">Data Entry</span>
+              <span class="badge badge-outline">Transcription</span>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Download Resume (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Capabilities</p>
+            <h2 class="section-title">Services</h2>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3>Editorial &amp; Poster Design</h3>
+            <p>High-impact key visuals, cultural and academic research posters, and clean print-ready layouts.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3>Social Media &amp; Pubmats</h3>
+            <p>Scroll-stopping advocacy graphics, educational carousels, and event pubmats designed for clarity.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3>Presentation Decks</h3>
+            <p>Structured, visually cohesive slide systems for academic defenses, research congresses, and storytelling.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">04</span>
+            <h3>Infographics &amp; Guides</h3>
+            <p>Step-by-step visual guides and data-driven layouts that make complex information easy to scan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="section-kicker">Contact</p>
+          <h2 class="section-title">Let’s work together.</h2>
+          <p class="contact-lead">
+            For design collaborations, campaign pubmats, presentation decks, or internships — drop me a message anytime.
+          </p>
+
+          <div class="contact-direct">
+            <span class="contact-label">Direct Email &amp; Phone</span>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=shobechua50@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-email"
+            >
+              shobechua50@gmail.com
+            </a>
+            <span class="contact-lead" style="margin: 0.35rem 0 0; font-size: 0.94rem;">+09761194050 · San Simon, Pampanga</span>
+          </div>
+
+          <div class="social-links" aria-label="Social Links">
+            <a href="https://www.linkedin.com/in/jasmine-chuaaa" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/choochoootrain" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://web.facebook.com/jasminenicole.pchua/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" name="name" placeholder="Your full name" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contactDetails">Project / Role Details</label>
+            <textarea
+              id="contactDetails"
+              name="details"
+              rows="4"
+              placeholder="Tell me about your project or role..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Inquiry</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear"></span> Jasmine Chua. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Full-View Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    hidden
+  >
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close project view">
+        ✕
+      </button>
+
+      <div class="lightbox-media-pane" id="lightboxMediaPane">
+        <img id="lightboxImage" src="" alt="" class="lightbox-img" />
+
+        <div id="lightboxPdfWrap" class="lightbox-pdf-wrap" hidden>
+          <canvas id="lightboxPdfCanvas" class="lightbox-pdf-canvas"></canvas>
+          <p id="lightboxPdfStatus" class="lightbox-pdf-status"></p>
+        </div>
+
+        <div class="lightbox-media-toolbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxPdfPrev" hidden>
+            ← Prev Page
+          </button>
+          <span id="lightboxPdfPageInfo" class="mono-text" hidden>Page 1 / 1</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxPdfNext" hidden>
+            Next Page →
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxZoomBtn">
+            Zoom In (1.8×)
+          </button>
+          <a id="lightboxFullLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            Open Full Resolution ↗
+          </a>
+          <a id="lightboxDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" hidden>
+            Open in Drive ↗
+          </a>
+        </div>
+      </div>
+
+      <aside class="lightbox-info-pane">
+        <span class="lightbox-category" id="lightboxCategory"></span>
+        <h2 class="lightbox-title" id="lightboxTitle"></h2>
+
+        <dl class="lightbox-meta">
+          <div>
+            <dt>Client / Brief</dt>
+            <dd id="lightboxClient"></dd>
+          </div>
+          <div>
+            <dt>Tool Used</dt>
+            <dd id="lightboxTools"></dd>
+          </div>
+        </dl>
+
+        <div class="lightbox-rationale">
+          <h3>Design Rationale</h3>
+          <p id="lightboxRationale"></p>
+        </div>
+
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxPrev">← Previous</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxNext">Next →</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

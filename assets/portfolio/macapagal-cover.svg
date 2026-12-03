@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="histBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27201A"/>
+      <stop offset="100%" stop-color="#14110E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#histBg)"/>
+  <circle cx="620" cy="760" r="240" fill="#C85A32" fill-opacity="0.16"/>
+  <rect x="64" y="64" width="672" height="872" fill="none" stroke="#F5E6D3" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="96" y="108" width="144" height="36" rx="18" fill="#C85A32"/>
+  <text x="168" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#FFFFFF">PDF DECK</text>
+  <text x="96" y="290" font-family="system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="3" fill="#D6B89C">HISTORICAL EDITORIAL DECK</text>
+  <text x="96" y="375" font-family="system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1" fill="#FAF5EE">Diosdado Pangan</text>
+  <text x="96" y="445" font-family="system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1" fill="#FAF5EE">Macapagal</text>
+  <line x1="96" y1="510" x2="260" y2="510" stroke="#C85A32" stroke-width="4"/>
+  <text x="96" y="575" font-family="system-ui, sans-serif" font-size="22" fill="#D6C7B8">Archival Storytelling &amp; Slide System</text>
+  <text x="96" y="880" font-family="system-ui, sans-serif" font-size="16" letter-spacing="2" fill="#8C7B6B">Group2_Name_Diosdado-Pangan-Macapagal_Presentation.pdf</text>
+</svg>
