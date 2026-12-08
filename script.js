@@ -85,29 +85,31 @@ const PROJECTS = [
   },
   {
     id: "drrr-presentation",
-    title: "DRRR — Disaster Readiness Deck",
+    title: "SALIGAN APALIT — DRRR Deck",
     category: "presentations",
     categoryLabel: "Presentations & Print",
-    client: "Academic Visual Information Deck",
+    client: "Disaster Readiness & Risk Reduction",
     tools: "Canva",
-    image: "assets/portfolio/drrr-cover.svg",
+    image: "assets/portfolio/drrr/page-1.jpg",
+    slides: Array.from({ length: 14 }, (_, i) => `assets/portfolio/drrr/page-${i + 1}.jpg`),
     pdfUrl: "assets/portfolio/DRRR.pdf",
     driveUrl: "https://drive.google.com/file/d/1KAUqM39BTFO6bC1bRha83e6IVIzYFQUm/view",
     rationale:
-      "A comprehensive multi-slide visual deck translating disaster preparedness protocols into clear, scannable layouts. Consistent typographic hierarchy and color-coded callouts keep critical safety steps legible during live presentations."
+      "A 14-page visual information deck translating disaster readiness and risk reduction protocols into clear, scannable layouts. Consistent typographic hierarchy and illustrated callouts keep critical safety steps legible across every slide."
   },
   {
     id: "macapagal-presentation",
-    title: "Diosdado Pangan Macapagal Deck",
+    title: "Diosdado Macapagal — Case Study Deck",
     category: "presentations",
     categoryLabel: "Presentations & Print",
-    client: "Philippine History Presentation System",
+    client: "Case Study on a Kapampangan Luminary",
     tools: "Canva",
-    image: "assets/portfolio/macapagal-cover.svg",
+    image: "assets/portfolio/macapagal/page-1.jpg",
+    slides: Array.from({ length: 11 }, (_, i) => `assets/portfolio/macapagal/page-${i + 1}.jpg`),
     pdfUrl: "assets/portfolio/Group2_Name_Diosdado-Pangan-Macapagal_Presentation.pdf",
     driveUrl: "https://drive.google.com/file/d/1_9DZm9nR8dsZUH3wr1kfvifC1GDpY3dp/view",
     rationale:
-      "Pairs warm archival tones with structured editorial slide grids to chronicle the life and presidency of Diosdado Pangan Macapagal. Balanced image-to-text ratios ensure historical timelines and policy highlights remain engaging for viewers."
+      "An 11-slide editorial presentation pairing deep navy tones and structured grids to chronicle the life and presidency of Diosdado Macapagal. Balanced image-to-text ratios ensure historical timelines and policy highlights remain engaging for viewers."
   }
 ];
 
@@ -118,9 +120,6 @@ const lightboxBackdrop = document.getElementById("lightboxBackdrop");
 const lightboxClose = document.getElementById("lightboxClose");
 const lightboxMediaPane = document.getElementById("lightboxMediaPane");
 const lightboxImage = document.getElementById("lightboxImage");
-const lightboxPdfWrap = document.getElementById("lightboxPdfWrap");
-const lightboxPdfCanvas = document.getElementById("lightboxPdfCanvas");
-const lightboxPdfStatus = document.getElementById("lightboxPdfStatus");
 const lightboxPdfPrev = document.getElementById("lightboxPdfPrev");
 const lightboxPdfNext = document.getElementById("lightboxPdfNext");
 const lightboxPdfPageInfo = document.getElementById("lightboxPdfPageInfo");
@@ -138,13 +137,8 @@ const lightboxNext = document.getElementById("lightboxNext");
 let visibleProjects = [...PROJECTS];
 let currentIndex = 0;
 let isZoomed = false;
-let currentPdfDoc = null;
-let currentPdfPage = 1;
-
-if (window.pdfjsLib) {
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-}
+let currentSlideList = null;
+let currentSlideIndex = 0;
 
 function renderGallery(filter) {
   visibleProjects =
@@ -161,7 +155,7 @@ function renderGallery(filter) {
             loading="lazy"
             decoding="async"
           />
-          ${project.pdfUrl ? '<span class="project-overlay-tag">PDF DECK</span>' : ""}
+          ${project.slides ? `<span class="project-overlay-tag">${project.slides.length} SLIDES · PDF</span>` : ""}
         </div>
         <div class="project-body">
           <span class="project-cat">${project.categoryLabel}</span>
@@ -185,41 +179,18 @@ function toggleZoom() {
   lightboxZoomBtn.textContent = isZoomed ? "Reset Zoom (1×)" : "Zoom In (1.8×)";
 }
 
-async function renderPdfPage(pageNum) {
-  if (!currentPdfDoc) return;
-  currentPdfPage = Math.max(1, Math.min(pageNum, currentPdfDoc.numPages));
-  lightboxPdfPageInfo.textContent = `Page ${currentPdfPage} / ${currentPdfDoc.numPages}`;
-  lightboxPdfPrev.disabled = currentPdfPage <= 1;
-  lightboxPdfNext.disabled = currentPdfPage >= currentPdfDoc.numPages;
+function renderSlide(slideIndex) {
+  if (!currentSlideList || currentSlideList.length === 0) return;
+  currentSlideIndex = Math.max(0, Math.min(slideIndex, currentSlideList.length - 1));
+  const slideSrc = currentSlideList[currentSlideIndex];
 
-  const page = await currentPdfDoc.getPage(currentPdfPage);
-  const viewport = page.getViewport({ scale: 1.5 });
-  const ctx = lightboxPdfCanvas.getContext("2d");
-  lightboxPdfCanvas.width = viewport.width;
-  lightboxPdfCanvas.height = viewport.height;
-  await page.render({ canvasContext: ctx, viewport }).promise;
-}
-
-async function loadPdfInLightbox(pdfUrl) {
-  currentPdfDoc = null;
-  currentPdfPage = 1;
-  lightboxPdfStatus.textContent = "Loading presentation slides…";
-  lightboxPdfPageInfo.textContent = "Loading…";
-
-  if (!window.pdfjsLib) {
-    lightboxPdfStatus.textContent =
-      "Use 'Open Full PDF' or 'Open in Drive' below to view the presentation.";
-    return;
-  }
-
-  try {
-    currentPdfDoc = await window.pdfjsLib.getDocument(pdfUrl).promise;
-    lightboxPdfStatus.textContent = "";
-    await renderPdfPage(1);
-  } catch (err) {
-    lightboxPdfStatus.textContent =
-      "Could not render inline preview. Click 'Open Full PDF' or 'Open in Drive' below.";
-  }
+  resetZoom();
+  lightboxImage.src = slideSrc;
+  lightboxImage.alt = `${lightboxTitle.textContent} — Slide ${currentSlideIndex + 1}`;
+  lightboxPdfPageInfo.textContent = `Slide ${currentSlideIndex + 1} / ${currentSlideList.length}`;
+  lightboxPdfPrev.disabled = currentSlideIndex <= 0;
+  lightboxPdfNext.disabled = currentSlideIndex >= currentSlideList.length - 1;
+  lightboxFullLink.href = slideSrc;
 }
 
 function openLightbox(index) {
@@ -233,33 +204,30 @@ function openLightbox(index) {
   lightboxClient.textContent = project.client;
   lightboxTools.textContent = project.tools;
   lightboxRationale.textContent = project.rationale;
+  lightboxImage.hidden = false;
+  lightboxZoomBtn.hidden = false;
 
-  if (project.pdfUrl) {
-    lightboxImage.hidden = true;
-    lightboxPdfWrap.hidden = false;
+  if (project.slides && project.slides.length > 0) {
+    currentSlideList = project.slides;
     lightboxPdfPrev.hidden = false;
     lightboxPdfNext.hidden = false;
     lightboxPdfPageInfo.hidden = false;
-    lightboxZoomBtn.hidden = true;
-    lightboxFullLink.href = project.pdfUrl;
-    lightboxFullLink.textContent = "Open Full PDF ↗";
+    lightboxFullLink.textContent = "Open Full Slide ↗";
     if (project.driveUrl) {
       lightboxDriveLink.hidden = false;
       lightboxDriveLink.href = project.driveUrl;
     } else {
       lightboxDriveLink.hidden = true;
     }
-    loadPdfInLightbox(project.pdfUrl);
+    renderSlide(0);
   } else {
-    lightboxPdfWrap.hidden = true;
+    currentSlideList = null;
     lightboxPdfPrev.hidden = true;
     lightboxPdfNext.hidden = true;
     lightboxPdfPageInfo.hidden = true;
     lightboxDriveLink.hidden = true;
-    lightboxImage.hidden = false;
     lightboxImage.src = project.image;
     lightboxImage.alt = project.title;
-    lightboxZoomBtn.hidden = false;
     lightboxFullLink.href = project.image;
     lightboxFullLink.textContent = "Open Full Resolution ↗";
   }
@@ -271,7 +239,7 @@ function openLightbox(index) {
 
 function closeLightbox() {
   lightbox.hidden = true;
-  currentPdfDoc = null;
+  currentSlideList = null;
   resetZoom();
   document.body.style.overflow = "";
 }
@@ -306,8 +274,8 @@ galleryGrid.addEventListener("keydown", (e) => {
 });
 
 // Lightbox controls & zoom
-lightboxPdfPrev.addEventListener("click", () => renderPdfPage(currentPdfPage - 1));
-lightboxPdfNext.addEventListener("click", () => renderPdfPage(currentPdfPage + 1));
+lightboxPdfPrev.addEventListener("click", () => renderSlide(currentSlideIndex - 1));
+lightboxPdfNext.addEventListener("click", () => renderSlide(currentSlideIndex + 1));
 lightboxZoomBtn.addEventListener("click", toggleZoom);
 lightboxImage.addEventListener("click", toggleZoom);
 lightboxClose.addEventListener("click", closeLightbox);
