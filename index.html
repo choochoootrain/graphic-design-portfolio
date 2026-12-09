@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jasmine Chua — Visual &amp; Graphic Designer</title>
+  <title>Jasmine Nicole Chua — Graphic &amp; Visual Designer</title>
   <meta
     name="description"
-    content="Portfolio of Jasmine Chua — Graphic and visual designer specializing in editorial posters, advocacy campaigns, and presentation decks built in Canva."
+    content="Graphic and visual design portfolio of Jasmine Nicole Chua — editorial posters, advocacy campaigns, infographics, and presentation decks designed in Canva."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-  <!-- Sticky Top Navigation (4 primary links) -->
+  <!-- Sticky Top Navigation -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
       <a href="#top" class="brand-mark" aria-label="Jasmine Chua Home">
@@ -33,6 +33,14 @@
       </nav>
 
       <div class="nav-actions">
+        <a href="resume.html" target="_blank" rel="noopener noreferrer" class="nav-resume-link">
+          Resume
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+
         <button
           type="button"
           class="theme-toggle"
@@ -67,24 +75,39 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
+      <a href="resume.html" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero section">
-      <div class="container hero-inner">
-        <p class="eyebrow">Open to collaborations &amp; creative projects</p>
-        <h1 class="hero-title">
-          Jasmine Chua<br />
-          <span class="accent-text">Graphic &amp; Visual Designer.</span>
-        </h1>
-        <p class="hero-subtitle">
-          Clean posters, advocacy campaigns, and presentation decks crafted in Canva.
-        </p>
-        <div class="hero-cta-group">
-          <a href="#work" class="btn btn-primary">View Selected Work</a>
-          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    <!-- Editorial Masthead / Hero Section -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-primary">
+          <h1 class="hero-title">
+            Jasmine Chua<br />
+            <span class="accent-text">Graphic &amp; Visual Designer.</span>
+          </h1>
+          <p class="availability-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for internships, creative collaborations &amp; freelance design
+          </p>
+        </div>
+
+        <div class="hero-secondary">
+          <p class="hero-subtitle">
+            Crafting high-contrast editorial posters, advocacy campaigns, and multi-slide presentation decks in Canva, turning complex briefs into clear, audience-ready visuals.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#work" class="btn btn-primary">
+              View Selected Work
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="M19 12l-7 7-7-7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
         </div>
       </div>
     </section>
@@ -93,9 +116,9 @@
     <section class="work section" id="work">
       <div class="container">
         <div class="section-header">
-          <div>
-            <p class="section-kicker">Selected Archive</p>
-            <h2 class="section-title">Work</h2>
+          <div class="section-title-row">
+            <h2 class="section-title">Selected Work</h2>
+            <span class="section-meta">9 curated pieces · Designed in Canva</span>
           </div>
           <a
             href="https://drive.google.com/drive/folders/1xf425phXNU4KzPQFXc-LUSOkT8xERyot"
@@ -103,7 +126,11 @@
             rel="noopener noreferrer"
             class="drive-link"
           >
-            Source: Google Drive Folder ↗
+            Google Drive Archive
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
           </a>
         </div>
 
@@ -123,92 +150,116 @@
           </button>
         </div>
 
-        <!-- 3-Column Clean Gallery Grid -->
+        <!-- Proportional Masonry Gallery Grid -->
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
     </section>
 
-    <!-- About & Skills Section -->
+    <!-- About, Credentials & Skills Section -->
     <section class="about section" id="about">
       <div class="container about-grid">
         <div class="about-media">
           <div class="headshot-frame">
             <img
               src="assets/jasmine.jpg"
-              alt="Jasmine Chua"
+              alt="Portrait of Jasmine Nicole Chua"
               loading="lazy"
               decoding="async"
             />
           </div>
+          <p class="media-caption">Angeles City, Pampanga · Holy Angel University</p>
         </div>
 
         <div class="about-content">
-          <p class="section-kicker">About</p>
-          <h2 class="section-title">Clean visual storytelling backed by a CS foundation.</h2>
+          <h2 class="section-title">About &amp; Credentials</h2>
           <p class="about-bio">
-            I’m Jasmine Nicole Chua, a first-year BS Computer Science student at Holy Angel University (Angeles City, Pampanga) and a Senior High School Highest Honors graduate from Assumpta Technical High School. Alongside programming and problem-solving, I design editorial posters, advocacy campaigns, and structured presentation decks.
+            I’m Jasmine Nicole Chua, a first-year BS Computer Science student at Holy Angel University and a Senior High School Highest Honors graduate from Assumpta Technical High School. Combining an analytical CS foundation with visual storytelling, I design editorial posters, advocacy campaigns, research visuals, and structured presentation decks.
           </p>
 
-          <div class="toolkit-group">
-            <h3 class="toolkit-heading">Design Tool</h3>
-            <div class="badge-list">
-              <span class="badge">Canva</span>
+          <div class="credentials-strip">
+            <div class="credential-item">
+              <span class="credential-year">2026 — Present</span>
+              <strong>BS Computer Science</strong>
+              <span>Holy Angel University</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-year">2024 — 2026</span>
+              <strong>SHS Highest Honors (Gen. Ave. 98)</strong>
+              <span>Assumpta Technical High School</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-year">2020 — 2023</span>
+              <strong>Best in Computer Programming</strong>
+              <span>Assumpta Technical High School</span>
             </div>
           </div>
 
-          <div class="toolkit-group">
-            <h3 class="toolkit-heading">Skills</h3>
-            <div class="badge-list">
-              <span class="badge badge-outline">Design</span>
-              <span class="badge badge-outline">Beginner Programming</span>
-              <span class="badge badge-outline">Video Editing</span>
-              <span class="badge badge-outline">Data Entry</span>
-              <span class="badge badge-outline">Transcription</span>
+          <div class="toolkit-row">
+            <div class="toolkit-group">
+              <h3 class="toolkit-heading">Design Tool</h3>
+              <div class="badge-list">
+                <span class="badge badge-accent">Canva</span>
+              </div>
+            </div>
+
+            <div class="toolkit-group">
+              <h3 class="toolkit-heading">Skills</h3>
+              <div class="badge-list">
+                <span class="badge">Design</span>
+                <span class="badge">Typography</span>
+                <span class="badge">Layout &amp; Print</span>
+                <span class="badge">Video Editing</span>
+                <span class="badge">Beginner Programming</span>
+              </div>
             </div>
           </div>
 
           <div class="about-actions">
             <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               Download Resume (PDF)
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
+    <!-- Services Section (Editorial Ruled Capability Grid) -->
     <section class="services section" id="services">
       <div class="container">
         <div class="section-header">
-          <div>
-            <p class="section-kicker">Capabilities</p>
+          <div class="section-title-row">
             <h2 class="section-title">Services</h2>
+            <span class="section-meta">How I help teams communicate visually</span>
           </div>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <span class="service-num">01</span>
+        <div class="services-list">
+          <article class="service-row">
             <h3>Editorial &amp; Poster Design</h3>
-            <p>High-impact key visuals, cultural and academic research posters, and clean print-ready layouts.</p>
+            <p>High-impact key visuals, cultural and academic research posters, and clean print-ready layouts anchored by hierarchy.</p>
+            <span class="service-deliverable">Print &amp; A3 Posters</span>
           </article>
 
-          <article class="service-card">
-            <span class="service-num">02</span>
+          <article class="service-row">
             <h3>Social Media &amp; Pubmats</h3>
-            <p>Scroll-stopping advocacy graphics, educational carousels, and event pubmats designed for clarity.</p>
+            <p>Scroll-stopping advocacy graphics, educational carousels, and event pubmats crafted for clarity across mobile feeds.</p>
+            <span class="service-deliverable">Campaign Toolkits</span>
           </article>
 
-          <article class="service-card">
-            <span class="service-num">03</span>
+          <article class="service-row">
             <h3>Presentation Decks</h3>
             <p>Structured, visually cohesive slide systems for academic defenses, research congresses, and storytelling.</p>
+            <span class="service-deliverable">Multi-Slide Decks</span>
           </article>
 
-          <article class="service-card">
-            <span class="service-num">04</span>
+          <article class="service-row">
             <h3>Infographics &amp; Guides</h3>
-            <p>Step-by-step visual guides and data-driven layouts that make complex information easy to scan.</p>
+            <p>Step-by-step bilingual guides and data-driven layouts that make dense procedures effortless to scan.</p>
+            <span class="service-deliverable">Visual Guides</span>
           </article>
         </div>
       </div>
@@ -218,29 +269,52 @@
     <section class="contact section" id="contact">
       <div class="container contact-grid">
         <div class="contact-info">
-          <p class="section-kicker">Contact</p>
           <h2 class="section-title">Let’s work together.</h2>
           <p class="contact-lead">
-            For design collaborations, campaign pubmats, presentation decks, or internships — drop me a message anytime.
+            Open to graphic design internships, campaign pubmats, presentation decks, and collaborative projects.
           </p>
 
           <div class="contact-direct">
             <span class="contact-label">Direct Email &amp; Phone</span>
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=jasminechu903@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-email"
-            >
-              jasminechu903@gmail.com
-            </a>
-            <span class="contact-lead" style="margin: 0.35rem 0 0; font-size: 0.94rem;">+09761194050 · San Simon, Pampanga</span>
+            <div class="email-action-row">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=jasminechu903@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-email"
+              >
+                jasminechu903@gmail.com
+              </a>
+              <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyEmailLabel">Copy</span>
+              </button>
+            </div>
+            <span class="contact-submeta">+09761194050 · Angeles City, Pampanga</span>
           </div>
 
           <div class="social-links" aria-label="Social Links">
-            <a href="https://www.linkedin.com/in/jasmine-chuaaa" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/choochoootrain" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://web.facebook.com/jasminenicole.pchua/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a href="https://www.linkedin.com/in/jasmine-chuaaa" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path><path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+            <a href="https://github.com/choochoootrain" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path><path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+            <a href="https://web.facebook.com/jasminenicole.pchua/" target="_blank" rel="noopener noreferrer">
+              Facebook
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path><path d="M7 7h10v10"></path>
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -252,7 +326,7 @@
 
           <div class="form-field">
             <label for="contactEmail">Email</label>
-            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+            <input type="email" id="contactEmail" name="email" placeholder="you@company.com" required />
           </div>
 
           <div class="form-field">
@@ -261,7 +335,7 @@
               id="contactDetails"
               name="details"
               rows="4"
-              placeholder="Tell me about your project or role..."
+              placeholder="Tell me about your project, timeline, or open role..."
               required
             ></textarea>
           </div>
@@ -276,8 +350,14 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="currentYear"></span> Jasmine Chua. All rights reserved.</p>
-      <a href="#top" class="back-to-top">Back to top ↑</a>
+      <p>© <span id="currentYear"></span> Jasmine Nicole Chua. Designed in Canva &amp; built for the web.</p>
+      <a href="#top" class="back-to-top">
+        Back to top
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"></path>
+          <path d="M5 12l7-7 7 7"></path>
+        </svg>
+      </a>
     </div>
   </footer>
 
@@ -293,29 +373,51 @@
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox-dialog">
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close project view">
-        ✕
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18"></path>
+          <path d="M6 6l12 12"></path>
+        </svg>
       </button>
 
       <div class="lightbox-media-pane" id="lightboxMediaPane">
-        <img id="lightboxImage" src="" alt="" class="lightbox-img" />
+        <div class="lightbox-stage" id="lightboxStage">
+          <img
+            id="lightboxImage"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Selected artwork preview"
+            class="lightbox-img"
+          />
+        </div>
 
         <div class="lightbox-media-toolbar">
           <button type="button" class="btn btn-secondary btn-sm" id="lightboxPdfPrev" hidden>
-            ← Prev Slide
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            Prev Slide
           </button>
-          <span id="lightboxPdfPageInfo" class="mono-text" hidden>Slide 1 / 1</span>
+          <span id="lightboxPdfPageInfo" class="slide-counter" hidden>Slide 1 / 1</span>
           <button type="button" class="btn btn-secondary btn-sm" id="lightboxPdfNext" hidden>
-            Next Slide →
+            Next Slide
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
           </button>
 
           <button type="button" class="btn btn-secondary btn-sm" id="lightboxZoomBtn">
-            Zoom In (1.8×)
+            Zoom In
           </button>
           <a id="lightboxFullLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-            Open Full Resolution ↗
+            Open Full Resolution
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7"></path><path d="M7 7h10v10"></path>
+            </svg>
           </a>
           <a id="lightboxDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" hidden>
-            Open in Drive ↗
+            Open in Drive
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7"></path><path d="M7 7h10v10"></path>
+            </svg>
           </a>
         </div>
       </div>
@@ -341,13 +443,23 @@
         </div>
 
         <div class="lightbox-nav">
-          <button type="button" class="btn btn-secondary btn-sm" id="lightboxPrev">← Previous</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="lightboxNext">Next →</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxPrev">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path>
+            </svg>
+            Previous
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxNext">
+            Next
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </button>
         </div>
       </aside>
     </div>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

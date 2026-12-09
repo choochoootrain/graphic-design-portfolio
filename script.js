@@ -118,7 +118,7 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const lightbox = document.getElementById("lightbox");
 const lightboxBackdrop = document.getElementById("lightboxBackdrop");
 const lightboxClose = document.getElementById("lightboxClose");
-const lightboxMediaPane = document.getElementById("lightboxMediaPane");
+const lightboxStage = document.getElementById("lightboxStage");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxPdfPrev = document.getElementById("lightboxPdfPrev");
 const lightboxPdfNext = document.getElementById("lightboxPdfNext");
@@ -152,13 +152,18 @@ function renderGallery(filter) {
           <img
             src="${project.image}"
             alt="${project.title}"
-            loading="lazy"
+            loading="${index < 3 ? "eager" : "lazy"}"
             decoding="async"
           />
           ${project.slides ? `<span class="project-overlay-tag">${project.slides.length} SLIDES · PDF</span>` : ""}
         </div>
         <div class="project-body">
-          <span class="project-cat">${project.categoryLabel}</span>
+          <div class="project-top-meta">
+            <span class="project-cat">${project.categoryLabel}</span>
+            <svg class="icon-sm project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7"></path><path d="M7 7h10v10"></path>
+            </svg>
+          </div>
           <h3 class="project-title">${project.title}</h3>
         </div>
       </article>
@@ -170,13 +175,17 @@ function renderGallery(filter) {
 function resetZoom() {
   isZoomed = false;
   lightboxImage.classList.remove("is-zoomed");
-  lightboxZoomBtn.textContent = "Zoom In (1.8×)";
+  lightboxZoomBtn.textContent = "Zoom In";
+  if (lightboxStage) {
+    lightboxStage.scrollTop = 0;
+    lightboxStage.scrollLeft = 0;
+  }
 }
 
 function toggleZoom() {
   isZoomed = !isZoomed;
   lightboxImage.classList.toggle("is-zoomed", isZoomed);
-  lightboxZoomBtn.textContent = isZoomed ? "Reset Zoom (1×)" : "Zoom In (1.8×)";
+  lightboxZoomBtn.textContent = isZoomed ? "Reset Zoom" : "Zoom In";
 }
 
 function renderSlide(slideIndex) {
@@ -193,6 +202,12 @@ function renderSlide(slideIndex) {
   lightboxFullLink.href = slideSrc;
 }
 
+function setFullLinkLabel(label) {
+  const icon = lightboxFullLink.querySelector("svg");
+  lightboxFullLink.textContent = `${label} `;
+  if (icon) lightboxFullLink.appendChild(icon);
+}
+
 function openLightbox(index) {
   currentIndex = (index + visibleProjects.length) % visibleProjects.length;
   const project = visibleProjects[currentIndex];
@@ -204,15 +219,13 @@ function openLightbox(index) {
   lightboxClient.textContent = project.client;
   lightboxTools.textContent = project.tools;
   lightboxRationale.textContent = project.rationale;
-  lightboxImage.hidden = false;
-  lightboxZoomBtn.hidden = false;
 
   if (project.slides && project.slides.length > 0) {
     currentSlideList = project.slides;
     lightboxPdfPrev.hidden = false;
     lightboxPdfNext.hidden = false;
     lightboxPdfPageInfo.hidden = false;
-    lightboxFullLink.textContent = "Open Full Slide ↗";
+    setFullLinkLabel("Open Full Slide");
     if (project.driveUrl) {
       lightboxDriveLink.hidden = false;
       lightboxDriveLink.href = project.driveUrl;
@@ -229,7 +242,7 @@ function openLightbox(index) {
     lightboxImage.src = project.image;
     lightboxImage.alt = project.title;
     lightboxFullLink.href = project.image;
-    lightboxFullLink.textContent = "Open Full Resolution ↗";
+    setFullLinkLabel("Open Full Resolution");
   }
 
   lightbox.hidden = false;
@@ -290,7 +303,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") openLightbox(currentIndex + 1);
 });
 
-// Theme toggle (light #FAFAFA default, #121212 dark mode)
+// Theme toggle
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("portfolio-theme");
 if (savedTheme === "dark") {
@@ -325,6 +338,24 @@ mobileDrawer.querySelectorAll("a").forEach((link) => {
   });
 });
 
+// Copy email button
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+const copyEmailLabel = document.getElementById("copyEmailLabel");
+
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("jasminechu903@gmail.com");
+      copyEmailLabel.textContent = "Copied";
+      setTimeout(() => {
+        copyEmailLabel.textContent = "Copy";
+      }, 2000);
+    } catch {
+      copyEmailLabel.textContent = "jasminechu903@gmail.com";
+    }
+  });
+}
+
 // Contact form handling
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
@@ -340,7 +371,7 @@ contactForm.addEventListener("submit", (e) => {
     return;
   }
 
-  formStatus.textContent = `Thank you, ${name}! Your message is ready — reach out anytime at shobechua50@gmail.com.`;
+  formStatus.textContent = `Thank you, ${name}! Your message is ready. Reach out anytime at jasminechu903@gmail.com.`;
   contactForm.reset();
 });
 
